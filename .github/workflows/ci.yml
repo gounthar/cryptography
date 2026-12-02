@@ -31,22 +31,22 @@ jobs:
         PYTHON:
           - {VERSION: "3.9", NOXSESSION: "flake"}
           - {VERSION: "3.15", NOXSESSION: "flake,rust"}
-          - {VERSION: "3.15", NOXSESSION: "docs", OPENSSL: {TYPE: "openssl", VERSION: "4.0.3"}}
+          - {VERSION: "3.15", NOXSESSION: "docs", OPENSSL: {TYPE: "openssl", VERSION: "4.0.4"}}
           - {VERSION: "3.14t", NOXSESSION: "rust,tests"}
           - {VERSION: "3.15", NOXSESSION: "rust,tests"}
           - {VERSION: "3.15t", NOXSESSION: "rust,tests"}
           - {VERSION: "pypy3.11", NOXSESSION: "tests-nocoverage"}
-          - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "4.0.3", CONFIG_FLAGS: "no-engine no-rc2 no-srtp no-ct no-psk"}}
-          - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "4.0.3", CONFIG_FLAGS: "no-legacy", NO_LEGACY: "0"}}
-          - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "4.0.3", CONFIG_FLAGS: "no-legacy", NO_LEGACY: "1"}}
-          - {VERSION: "3.15", NOXSESSION: "tests", NOXARGS: "--enable-fips=1", OPENSSL: {TYPE: "openssl", CONFIG_FLAGS: "enable-fips", VERSION: "3.6.4"}}
+          - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "4.0.4", CONFIG_FLAGS: "no-engine no-rc2 no-srtp no-ct no-psk"}}
+          - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "4.0.4", CONFIG_FLAGS: "no-legacy", NO_LEGACY: "0"}}
+          - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "4.0.4", CONFIG_FLAGS: "no-legacy", NO_LEGACY: "1"}}
+          - {VERSION: "3.15", NOXSESSION: "tests", NOXARGS: "--enable-fips=1", OPENSSL: {TYPE: "openssl", CONFIG_FLAGS: "enable-fips", VERSION: "3.6.5"}}
           - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "3.4.8"}}
-          - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "3.5.9"}}
-          - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "4.1.0-beta2"}}
-          - {VERSION: "3.15", NOXSESSION: "rust,tests", OPENSSL: {TYPE: "openssl", VERSION: "4.0.3"}}
+          - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "3.5.10"}}
+          - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "4.1.1"}}
+          - {VERSION: "3.15", NOXSESSION: "rust,tests", OPENSSL: {TYPE: "openssl", VERSION: "4.0.4"}}
           - {VERSION: "3.15", NOXSESSION: "tests-ssh", OPENSSL: {TYPE: "openssl", VERSION: "3.6.5"}}
-          - {VERSION: "3.15", NOXSESSION: "rust,tests", OPENSSL: {TYPE: "libressl", VERSION: "4.3.4"}}
-          - {VERSION: "3.15", NOXSESSION: "rust,tests", OPENSSL: {TYPE: "libressl", VERSION: "4.4.0"}}
+          - {VERSION: "3.15", NOXSESSION: "rust,tests", OPENSSL: {TYPE: "libressl", VERSION: "4.3.5"}}
+          - {VERSION: "3.15", NOXSESSION: "rust,tests", OPENSSL: {TYPE: "libressl", VERSION: "4.4.1"}}
           # Latest commit on the BoringSSL main branch, as of Nov 17, 2026.
           - {VERSION: "3.15", NOXSESSION: "rust,tests", OPENSSL: {TYPE: "boringssl", VERSION: "26584e7a10cc0ffa4df14f4eb7f90e5b44b37ffe"}}
           # Latest tag of AWS-LC main branch, as of Nov 17, 2026.
@@ -55,11 +55,10 @@ jobs:
           - {VERSION: "3.15", NOXSESSION: "tests", OPENSSL: {TYPE: "openssl", VERSION: "a8f16d5c3afba4e28a9bbe0dda9b501f0803b45e"}}
           # Builds with various Rust versions. Includes MSRV and next
           # potential future MSRV.
-          # - 1.85: 2024 edition
           # - 1.95: cfg_select
-          - {VERSION: "3.15", NOXSESSION: "rust,tests", RUST: "1.83.0"}
-          - {VERSION: "3.15", NOXSESSION: "rust,tests", RUST: "1.83.0", OPENSSL: {TYPE: "aws-lc", VERSION: "v5.15.0"}}
-          - {VERSION: "3.15", NOXSESSION: "rust,tests", RUST: "1.83.0", OPENSSL: {TYPE: "boringssl", VERSION: "26584e7a10cc0ffa4df14f4eb7f90e5b44b37ffe"}}
+          - {VERSION: "3.15", NOXSESSION: "rust,tests", RUST: "1.85.0"}
+          - {VERSION: "3.15", NOXSESSION: "rust,tests", RUST: "1.85.0", OPENSSL: {TYPE: "aws-lc", VERSION: "v5.15.0"}}
+          - {VERSION: "3.15", NOXSESSION: "rust,tests", RUST: "1.85.0", OPENSSL: {TYPE: "boringssl", VERSION: "26584e7a10cc0ffa4df14f4eb7f90e5b44b37ffe"}}
           - {VERSION: "3.15", NOXSESSION: "rust,tests", RUST: "beta"}
           - {VERSION: "3.15", NOXSESSION: "rust,tests", RUST: "nightly"}
           - {VERSION: "3.15", NOXSESSION: "tests-rust-debug"}
@@ -74,7 +73,7 @@ jobs:
           persist-credentials: false
       - name: Setup python
         id: setup-python
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version-file: ci-constraints-requirements.txt
           python-version: ${{ matrix.PYTHON.VERSION }}
@@ -159,7 +158,7 @@ jobs:
 
           - {IMAGE: "ubuntu-rolling:aarch64", NOXSESSION: "tests", RUNNER: "ubuntu-24.04-arm"}
           - {IMAGE: "ubuntu-rolling:armv7l", NOXSESSION: "tests", RUNNER: "ubuntu-24.04-arm"}
-          - {IMAGE: "ubuntu-rolling:ppc64le", NOXSESSION: "tests", RUNNER: "ubuntu-24.04-ppc64le"}
+          - {IMAGE: "ubuntu-rolling:ppc64le", NOXSESSION: "tests", RUNNER: "ubuntu-24.04-ppc64le-p10"}
     timeout-minutes: 15
     env:
       RUSTUP_HOME: /root/.rustup
@@ -277,7 +276,7 @@ jobs:
           persist-credentials: false
       - name: Setup python
         id: setup-python
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version-file: ci-constraints-requirements.txt
           python-version: ${{ matrix.PYTHON.VERSION }}
@@ -349,6 +348,10 @@ jobs:
             PYTHON: {VERSION: "3.14", NOXSESSION: "tests-nocoverage"}
           - WINDOWS: {ARCH: 'arm64', WINDOWS: 'arm64', RUNNER: 'windows-11-arm'}
             PYTHON: {VERSION: "3.15", NOXSESSION: "tests-nocoverage"}
+          - WINDOWS: {ARCH: 'arm64', WINDOWS: 'arm64', RUNNER: 'windows-11-arm'}
+            PYTHON: {VERSION: "3.14t", NOXSESSION: "tests-nocoverage"}
+          - WINDOWS: {ARCH: 'arm64', WINDOWS: 'arm64', RUNNER: 'windows-11-arm'}
+            PYTHON: {VERSION: "3.15t", NOXSESSION: "tests-nocoverage"}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -387,18 +390,18 @@ jobs:
             PATH: pyopenssl
           - DOWNSTREAM: twisted
             REPO: twisted/twisted
-            # Latest commit on the twisted trunk branch, as of Nov 15, 2026.
-            REF: 8ea2370e8d34e71ff6765ab4739419e309230486
+            # Latest commit on the twisted trunk branch, as of Dec 01, 2026.
+            REF: d0d9334ecf88e1e5c30168864893856027da43d2
             PATH: twisted
           - DOWNSTREAM: aws-encryption-sdk-python
             REPO: awslabs/aws-encryption-sdk-python
-            # Latest commit on the aws-encryption-sdk-python master branch, as of Nov 12, 2026.
-            REF: 8136b2b57b72a05ce2c5f6361e5f244fec2be5aa
+            # Latest commit on the aws-encryption-sdk-python master branch, as of Nov 18, 2026.
+            REF: ba0e2352949c3dd4b72c3fe977f148d859d1c2f3
             PATH: aws-encryption-sdk-python
           - DOWNSTREAM: certbot
             REPO: certbot/certbot
-            # Latest commit on the certbot main branch, as of Nov 11, 2026.
-            REF: a7b4a547468a83f7c928ae3ef1effc650bc74f54
+            # Latest commit on the certbot main branch, as of Dec 01, 2026.
+            REF: 20544631bbcb6c1b76fc2673877a5bc3efa11809
             PATH: certbot
           - DOWNSTREAM: certbot-josepy
             REPO: certbot/josepy
@@ -407,18 +410,18 @@ jobs:
             PATH: josepy
           - DOWNSTREAM: mitmproxy
             REPO: mitmproxy/mitmproxy
-            # Latest commit on the mitmproxy main branch, as of Nov 15, 2026.
-            REF: f7701d5f6b69e103bcc4995a641447ae70574e99
+            # Latest commit on the mitmproxy main branch, as of Nov 24, 2026.
+            REF: 046618526875cad96d23043bef78b3ffd422b033
             PATH: mitmproxy
           - DOWNSTREAM: scapy
             REPO: secdev/scapy
-            # Latest commit on the scapy master branch, as of Nov 13, 2026.
-            REF: 0e2f6ba2669dc9c6487d7c0a4220b3c3dfd6d4ef
+            # Latest commit on the scapy master branch, as of Nov 30, 2026.
+            REF: 9013d7c566da2d2f714eedc4fbacf8133b8f29a6
             PATH: scapy
           - DOWNSTREAM: sigstore-python
             REPO: sigstore/sigstore-python
-            # Latest commit on the sigstore-python main branch, as of Nov 17, 2026.
-            REF: 9cfab5d5e2467e728afbfbae1b0afc6b90e771e4
+            # Latest commit on the sigstore-python main branch, as of Dec 01, 2026.
+            REF: de812c7198d3f13dd8c6de3df70c961f38e9c65b
             PATH: sigstore-python
     name: "Downstream tests for ${{ matrix.DOWNSTREAM }}"
     timeout-minutes: 15
@@ -439,7 +442,7 @@ jobs:
         uses: ./.github/actions/cache
         timeout-minutes: 2
       - name: Setup python
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version-file: ci-constraints-requirements.txt
           python-version: '3.14'
